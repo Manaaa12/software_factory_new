@@ -17,8 +17,10 @@ export const DISCOUNT_CODES: Readonly<Record<string, Discount>> = {
   MINUS20: { kind: "fixed", amount: 2000 },
 };
 
+/** Codes are matched ignoring surrounding spaces and letter case. Own keys only, so `constructor` is unknown. */
 export function lookupDiscount(code: string): Discount {
-  const discount = DISCOUNT_CODES[code];
+  const key = code.trim().toUpperCase();
+  const discount = Object.hasOwn(DISCOUNT_CODES, key) ? DISCOUNT_CODES[key] : undefined;
   if (discount === undefined) {
     throw new DiscountError(`Unknown discount code: "${code}"`);
   }
